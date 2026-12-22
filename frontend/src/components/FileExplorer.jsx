@@ -115,7 +115,7 @@ export default function FileExplorer({ onDataLoaded, canManageFiles = false, ref
     const form = new FormData();
     form.append('file', file);
     try {
-      await api.post('/files/upload', form, {
+      await api.post('/api/files/upload', form, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setSuccessMsg(t('files.uploadedStart', { name: file.name }));
