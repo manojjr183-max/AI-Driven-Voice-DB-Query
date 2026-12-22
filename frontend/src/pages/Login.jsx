@@ -39,7 +39,7 @@ export default function Login() {
 
     try {
       const response = await api.post('/api/auth/login', {
-        password,
+        username,password,
       });
 
       localStorage.setItem('token', response.data.access_token);
