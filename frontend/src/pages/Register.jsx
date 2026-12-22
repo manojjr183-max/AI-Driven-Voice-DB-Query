@@ -24,7 +24,7 @@ export default function Register() {
     setRegLoading(true);
 
     try {
-      await api.post('/auth/register', {
+      await api.post('/api/auth/register', {
         username: regUsername,
         email: regEmail,
         password: regPassword,

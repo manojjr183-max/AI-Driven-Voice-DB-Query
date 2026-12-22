@@ -20,7 +20,7 @@ export default function ResetPassword() {
     setError('');
     setLoading(true);
     try {
-      await api.post('/auth/reset-password', {
+      await api.post('/api/auth/reset-password', {
         token,
         new_password: password,
         confirm_password: confirmPassword,
