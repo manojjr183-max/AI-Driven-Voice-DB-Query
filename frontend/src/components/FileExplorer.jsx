@@ -80,7 +80,7 @@ export default function FileExplorer({ onDataLoaded, canManageFiles = false, ref
     setLoading(true);
     setError('');
     try {
-      const res = await api.get('/files/list');
+      const res = await api.get('/api/files/list');
       setFiles(res.data);
     } catch {
       setError(t('files.errLoad'));
@@ -91,7 +91,7 @@ export default function FileExplorer({ onDataLoaded, canManageFiles = false, ref
 
   const fetchTrash = async () => {
     try {
-      const res = await api.get('/files/trash');
+      const res = await api.get('/api/files/trash');
       setTrashFiles(res.data);
     } catch {
       setError(t('files.errTrashLoad'));
@@ -120,7 +120,7 @@ export default function FileExplorer({ onDataLoaded, canManageFiles = false, ref
       });
       setSuccessMsg(t('files.uploadedStart', { name: file.name }));
       try {
-        const res = await api.post(`/files/update-db/${encodeURIComponent(file.name)}`);
+        const res = await api.post(`/api/files/update-db/${encodeURIComponent(file.name)}`);
         await fetchFiles();
         const d = res.data;
         // Build a detailed stats summary
@@ -163,7 +163,7 @@ export default function FileExplorer({ onDataLoaded, canManageFiles = false, ref
     setSuccessMsg('');
     setUploadStats(null);
     try {
-      const res = await api.post(`/files/update-db/${encodeURIComponent(filename)}`);
+      const res = await api.post(`/api/files/update-db/${encodeURIComponent(filename)}`);
       await fetchFiles();
       const d = res.data;
       const parts = [
@@ -195,7 +195,7 @@ export default function FileExplorer({ onDataLoaded, canManageFiles = false, ref
     setError('');
     setSuccessMsg('');
     try {
-      const res = await api.delete(`/files/delete/${encodeURIComponent(filename)}`);
+      const res = await api.delete(`/api/files/delete/${encodeURIComponent(filename)}`);
       setSuccessMsg(res.data.message || t('files.toTrashDone', { name: filename }));
       await Promise.all([fetchFiles(), fetchTrash()]);
     } catch (err) {
@@ -210,7 +210,7 @@ export default function FileExplorer({ onDataLoaded, canManageFiles = false, ref
     setError('');
     setSuccessMsg('');
     try {
-      await api.post(`/files/trash/restore/${encodeURIComponent(filename)}`);
+      await api.post(`/api/files/trash/restore/${encodeURIComponent(filename)}`);
       setSuccessMsg(t('files.restored', { name: filename }));
       await Promise.all([fetchFiles(), fetchTrash()]);
     } catch (err) {
@@ -228,7 +228,7 @@ export default function FileExplorer({ onDataLoaded, canManageFiles = false, ref
     setError('');
     setSuccessMsg('');
     try {
-      const res = await api.delete(`/files/trash/permanent/${encodeURIComponent(filename)}`);
+      const res = await api.delete(`/api/files/trash/permanent/${encodeURIComponent(filename)}`);
       setSuccessMsg(res.data.message || t('files.permDeleted', { name: filename }));
       await Promise.all([fetchFiles(), fetchTrash()]);
     } catch (err) {
