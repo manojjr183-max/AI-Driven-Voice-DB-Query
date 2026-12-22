@@ -38,8 +38,7 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const response = await api.post('/auth/login', {
-        username,
+      const response = await api.post('/api/auth/login', {
         password,
       });
 
@@ -75,7 +74,7 @@ export default function Login() {
     setMessage('');
     setLoading(true);
     try {
-      const response = await api.post('/auth/forgot-password', { username, email });
+      const response = await api.post('/api/auth/forgot-password', { username, email });
       setMessage(response.data.message);
       setForgotStep('otp');
     } catch (err) {
@@ -91,7 +90,7 @@ export default function Login() {
     setMessage('');
     setLoading(true);
     try {
-      const response = await api.post('/auth/verify-reset-otp', { email, otp });
+      const response = api.post('/api/auth/verify-reset-otp', { email, otp });
       setResetToken(response.data.reset_token);
       setForgotStep('password');
     } catch (err) {
@@ -106,7 +105,7 @@ export default function Login() {
     setError('');
     setLoading(true);
     try {
-      await api.post('/auth/reset-password', { reset_token: resetToken, new_password: newPassword, confirm_password: confirmPassword });
+      await api.post('/api/auth/reset-password', { reset_token: resetToken, new_password: newPassword, confirm_password: confirmPassword });
       setForgotMode(false);
       setForgotStep('email');
       setEmail('');
